@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthy Computer Workstation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #eef2f7;
+      color: #1e293b;
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      padding: 25px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #93c5fd;
+      left: 0;
+      bottom: -5px;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(to right, rgba(15,23,42,0.85), rgba(30,64,175,0.8)),
+      url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      color: #1d4ed8;
+      margin-bottom: 20px;
+      border-left: 6px solid #2563eb;
+      padding-left: 15px;
+    }
+
+    section h3 {
+      color: #0f172a;
+      margin-bottom: 12px;
+      margin-top: 10px;
+    }
+
+    .intro-text {
+      margin-bottom: 30px;
+      color: #475569;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-top: 25px;
+    }
+
+    .exercise-grid,
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .exercise-card,
+    .equipment-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exercise-card:hover,
+    .equipment-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .exercise-card img,
+    .equipment-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .exercise-content,
+    .equipment-content {
+      padding: 24px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      background-color: #000;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .links a {
+      display: block;
+      margin: 14px 0;
+      color: #1d4ed8;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      color: #0f172a;
+      transform: translateX(5px);
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 90px 20px;
+      }
+
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div>
+        <h1>Healthy Computer Workstation</h1>
+        <p>Ergonomics and prevention of strain injuries</p>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#risks">Health Risks</a></li>
+          <li><a href="#exercises">Exercises</a></li>
+          <li><a href="#ergonomics">Ergonomics</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Create a Safer and Healthier Work Environment</h2>
+      <p>
+        Modern workplaces often require long hours in front of a computer screen.
+        Without proper ergonomics, this can lead to physical discomfort, eye strain,
+        and mental stress. This website presents important health risks, preventive
+        exercises, and ergonomic solutions for a professional workstation.
+      </p>
+    </div>
+  </section>
+
+  <section id="risks">
+    <h2>Risk of Health Problems</h2>
+
+    <div class="card">
+      <h3>Muscle Problems</h3>
+      <p>
+        Long periods of sitting and repetitive movements can cause strain injuries.
+        Common problems include neck pain, shoulder tension, wrist pain, and back pain.
+      </p>
+
+      <ul>
+        <li>Neck and shoulder stiffness</li>
+        <li>Lower back pain</li>
+        <li>Wrist and hand strain</li>
+        <li>Poor posture and fatigue</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Vision Problems</h3>
+      <p>
+        Staring at a screen for long periods may cause dry eyes, headaches,
+        blurry vision, and eye fatigue.
+      </p>
+
+      <ul>
+        <li>Dry or irritated eyes</li>
+        <li>Headaches</li>
+        <li>Difficulty focusing</li>
+        <li>Light sensitivity</li>
+      </ul>
+
+      <p>
+        A useful method is the <span class="highlight">20-20-20 rule</span>: every 20 minutes,
+        look at something 20 feet away for 20 seconds.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Psychosocial Health Problems</h3>
+      <p>
+        Stress, high workload, and lack of breaks can affect mental health.
+        Poor work environments may lead to stress, anxiety, and reduced motivation.
+      </p>
+
+      <ul>
+        <li>Stress and burnout</li>
+        <li>Lack of concentration</li>
+        <li>Mental fatigue</li>
+        <li>Reduced productivity</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercises">
+    <h2>Exercises to Prevent Strain Injuries</h2>
+    <p>
+      Replace the example images and videos below with your own photos/videos.
+      You and your group members should appear in the media.
+    </p>
+
+    <div class="exercise-grid">
+
+      <div class="exercise-card">
+        <img src="images/neck-stretch.jpg" alt="Neck stretch exercise">
+
+        <div class="exercise-content">
+          <h3>1. Neck Stretch</h3>
+          <p>
+            Slowly tilt your head from side to side to reduce tension in the neck and shoulders.
+          </p>
+
+          <!-- Replace with your own video -->
+          <video controls>
+            <source src="videos/neck-stretch.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <img src="images/wrist-exercise.jpg" alt="Wrist exercise">
+
+        <div class="exercise-content">
+          <h3>2. Wrist Stretch</h3>
+          <p>
+            Stretch your wrists and fingers to prevent pain caused by typing and mouse use.
+          </p>
+
+          <video controls>
+            <source src="videos/wrist-exercise.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <img src="images/back-stretch.jpg" alt="Back stretch exercise">
+
+        <div class="exercise-content">
+          <h3>3. Back Stretch</h3>
+          <p>
+            Stand up and stretch your back regularly to improve posture and blood circulation.
+          </p>
+
+          <video controls>
+            <source src="videos/back-stretch.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="ergonomics">
+    <h2>Requirements for Ergonomic Workstations</h2>
+
+    <div class="equipment-grid">
+
+      <div class="equipment-card">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop" alt="Desk setup">
+
+        <div class="equipment-content">
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+            Image source: Unsplash
+          </p>
+          <h3>Work Desk</h3>
+          <p>
+            A height-adjustable desk allows workers to switch between sitting and standing.
+          </p>
+
+          <ul>
+            <li>Adjustable height</li>
+            <li>Enough leg space</li>
+            <li>Stable and comfortable surface</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="equipment-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Computer monitor">
+
+        <div class="equipment-content">
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+            Image source: Unsplash
+          </p>
+          <h3>Screen</h3>
+          <p>
+            The screen should be placed at eye level and at a comfortable viewing distance.
+          </p>
+
+          <ul>
+            <li>Top of screen at eye level</li>
+            <li>About an arm's length away</li>
+            <li>Reduce glare and reflections</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="equipment-card">
+        <img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?q=80&w=1200&auto=format&fit=crop" alt="Keyboard">
+
+        <div class="equipment-content">
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+            Image source: Unsplash
+          </p>
+          <h3>Keyboard</h3>
+          <p>
+            A good keyboard should support natural wrist positioning and comfortable typing.
+          </p>
+
+          <ul>
+            <li>Soft wrist support</li>
+            <li>Comfortable key spacing</li>
+            <li>Positioned close to the body</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="equipment-card">
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=1200&auto=format&fit=crop" alt="Computer mouse">
+
+        <div class="equipment-content">
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+            Image source: Unsplash
+          </p>
+          <h3>Mouse / Touchpad</h3>
+          <p>
+            Ergonomic mice and touchpads reduce strain on the wrist and hand.
+          </p>
+
+          <ul>
+            <li>Use ergonomic mouse designs</li>
+            <li>Keep wrist relaxed</li>
+            <li>Place mouse close to keyboard</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Links for Further Learning</h2>
+
+    <div class="card links">
+      <a href="https://www.osha.gov/ergonomics" target="_blank">OSHA – Ergonomics</a>
+      <a href="https://www.cdc.gov/niosh/topics/ergonomics/default.html" target="_blank">CDC – Workplace Ergonomics</a>
+      <a href="https://www.hse.gov.uk/msd/dse/" target="_blank">HSE – Display Screen Equipment</a>
+      <a href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/office-ergonomics/art-20046169" target="_blank">Mayo Clinic – Office Ergonomics</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Created for a school project about workplace ergonomics and preventing strain injuries.
+    </p>
+
+    <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+      External images used from Unsplash.com for educational purposes.
+    </p>
+  </footer>
+
+</body>
+</html>
